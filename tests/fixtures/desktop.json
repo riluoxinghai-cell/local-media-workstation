@@ -1,0 +1,268 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "method": "getSnapshot",
+      "args": [],
+      "result": {
+        "capabilities": [
+          "chooseDirectory",
+          "updateConfig",
+          "toggleWatcher",
+          "retryJob",
+          "resolveReview",
+          "getPreview",
+          "openSource",
+          "openOutput"
+        ],
+        "watcher": {
+          "state": "stopped",
+          "running": false
+        },
+        "config": {
+          "input_root": "C:\\Synthetic\\in",
+          "output_root": "C:\\Synthetic\\out",
+          "profile_id": "basic",
+          "profile_version": "1"
+        },
+        "jobs": []
+      }
+    },
+    {
+      "method": "chooseDirectory",
+      "args": [
+        "input_root"
+      ],
+      "result": {
+        "path": "C:\\Synthetic\\in"
+      }
+    },
+    {
+      "method": "chooseDirectory",
+      "args": [
+        "output_root"
+      ],
+      "result": {
+        "path": null
+      }
+    },
+    {
+      "method": "updateConfig",
+      "args": [
+        {
+          "input_root": "C:\\Synthetic\\in",
+          "output_root": "C:\\Synthetic\\out",
+          "profile_id": "basic",
+          "profile_version": "1"
+        }
+      ],
+      "result": {
+        "config": {
+          "input_root": "C:\\Synthetic\\in",
+          "output_root": "C:\\Synthetic\\out",
+          "profile_id": "basic",
+          "profile_version": "1"
+        }
+      }
+    },
+    {
+      "method": "toggleWatcher",
+      "args": [
+        true,
+        {
+          "input_root": "C:\\Synthetic\\in",
+          "output_root": "C:\\Synthetic\\out",
+          "profile_id": "basic",
+          "profile_version": "1"
+        }
+      ],
+      "result": {
+        "running": true,
+        "state": "running"
+      }
+    },
+    {
+      "method": "toggleWatcher",
+      "args": [
+        false,
+        {
+          "input_root": "C:\\Synthetic\\in",
+          "output_root": "C:\\Synthetic\\out",
+          "profile_id": "basic",
+          "profile_version": "1"
+        }
+      ],
+      "result": {
+        "running": false,
+        "state": "stopped"
+      }
+    },
+    {
+      "method": "toggleWatcher",
+      "args": [
+        true,
+        {
+          "input_root": "C:\\Synthetic\\in",
+          "output_root": "C:\\Synthetic\\out",
+          "profile_id": "basic",
+          "profile_version": "1"
+        }
+      ],
+      "result": {
+        "error": {
+          "error_code": "worker_busy",
+          "message": "输出目录已被占用",
+          "retryable": true
+        }
+      }
+    },
+    {
+      "method": "retryJob",
+      "args": [
+        "2e4c0708ea8a4517bafc8be587899155"
+      ],
+      "result": {
+        "job_id": "2e4c0708ea8a4517bafc8be587899155",
+        "status": "queued"
+      }
+    },
+    {
+      "method": "resolveReview",
+      "args": [
+        "165a0233fa56466aa9f3fa4b52eeb635",
+        "keep"
+      ],
+      "result": {
+        "job_id": "165a0233fa56466aa9f3fa4b52eeb635",
+        "status": "completed",
+        "review_resolution": "keep"
+      }
+    },
+    {
+      "method": "getPreview",
+      "args": [
+        {
+          "job_id": "99304c6a2db141b98f85882380dc2c11",
+          "kind": "image_preview"
+        }
+      ],
+      "result": {
+        "error": {
+          "error_code": "unavailable",
+          "message": "预览不可用",
+          "retryable": true
+        }
+      }
+    },
+    {
+      "method": "openSource",
+      "args": [
+        {
+          "job_id": "99304c6a2db141b98f85882380dc2c11",
+          "kind": "source"
+        }
+      ],
+      "result": {
+        "opened": true
+      }
+    },
+    {
+      "method": "openOutput",
+      "args": [
+        {
+          "job_id": "99304c6a2db141b98f85882380dc2c11",
+          "kind": "image_preview"
+        }
+      ],
+      "result": {
+        "opened": true
+      }
+    },
+    {
+      "method": "getSnapshot",
+      "scenario": "emptyCapabilities",
+      "args": [],
+      "result": {
+        "capabilities": [],
+        "jobs": []
+      }
+    },
+    {
+      "method": "getSnapshot",
+      "scenario": "missingCapabilities",
+      "args": [],
+      "result": {
+        "jobs": []
+      }
+    },
+    {
+      "method": "getSnapshot",
+      "scenario": "invalidCapabilities",
+      "args": [],
+      "result": {
+        "capabilities": "toggleWatcher",
+        "jobs": []
+      }
+    },
+    {
+      "method": "getSnapshot",
+      "scenario": "expiredPreview",
+      "args": [],
+      "result": {
+        "capabilities": [
+          "openOutput",
+          "openSource",
+          "getPreview"
+        ],
+        "jobs": [
+          {
+            "job_id": "99304c6a2db141b98f85882380dc2c11",
+            "input_ref": "photo_ok.png",
+            "source_ref": "photo_ok.png",
+            "media_type": "image",
+            "profile_id": "basic",
+            "profile_version": "1",
+            "rule_version": "basic:1",
+            "sha256": "e22e67f0ad7fc5dcfd522555be8466623adb1e4015ea991bc1f297ee23d67f02",
+            "created_at": "2026-12-18T03:17:57.873265+00:00",
+            "steps": [
+              "hash",
+              "preview"
+            ],
+            "review_reasons": [],
+            "metadata": {
+              "width": 640,
+              "height": 480,
+              "blur_score": 429.86
+            },
+            "artifacts": [
+              {
+                "type": "image_preview",
+                "path": "0f33d2c2a682446894ac05183832db02/preview.jpg",
+                "size_bytes": 7545,
+                "sha256": "ffc35e333bc58281bf8ae9b59b7fc1b46341b9e9fc38586417a6a7a31857609b"
+              }
+            ],
+            "duplicate_of": null,
+            "error": null,
+            "status": "completed",
+            "updated_at": "2026-12-18T03:17:58.230059+00:00",
+            "artifact_state": "unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "method": "getSnapshot",
+      "scenario": "snapshotError",
+      "args": [],
+      "result": {
+        "error": {
+          "error_code": "unavailable",
+          "message": "读取任务失败",
+          "retryable": true
+        }
+      }
+    }
+  ]
+}

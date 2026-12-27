@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本地素材工作站</title>
+  <link rel="stylesheet" href="./styles/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <h1 class="wordmark">本地素材工作站</h1>
+        <span id="topbar-source-label" class="topbar-source">内置合成数据 (Synthetic)</span>
+        <span id="topbar-dir-summary" class="topbar-dir mono" title="当前监听目录"></span>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="topbar-batch-summary" class="topbar-batch" aria-live="polite">0/0</span>
+        <button type="button" id="btn-jump-review" class="btn-secondary btn-compact">待复核 0</button>
+        <button type="button" id="btn-jump-failed" class="btn-secondary btn-compact">失败 0</button>
+        <button
+          type="button"
+          id="btn-toggle-config"
+          class="btn-secondary btn-compact"
+          aria-expanded="false"
+          aria-controls="config-rail"
+        >目录与规则</button>
+        <span id="watcher-indicator" class="watcher-status">监听运行中</span>
+        <button type="button" id="btn-toggle-watcher" class="btn-primary btn-compact">暂停监听</button>
+
+        <details id="secondary-menu" class="secondary-menu">
+          <summary class="btn-secondary btn-compact secondary-trigger">更多</summary>
+          <div class="secondary-popover" role="menu" aria-label="快照与模拟工具">
+            <label class="menu-item file-import-label" for="snapshot-file-input" role="menuitem">
+              载入 JSON 快照
+              <input id="snapshot-file-input" type="file" accept=".json,application/json" hidden>
+            </label>
+            <button type="button" id="btn-advance-sim" class="menu-item" role="menuitem">推进模拟</button>
+            <button type="button" id="btn-reset-synthetic" class="menu-item" role="menuitem">重置样例</button>
+            <div class="menu-divider" role="separator"></div>
+            <div class="menu-section-title">合成验收场景</div>
+            <div id="scenario-menu-list" class="menu-scenario-list"></div>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <div id="mode-banner" class="mode-banner" role="status" hidden></div>
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+    <div id="config-backdrop" class="config-backdrop" hidden></div>
+
+    <main class="workspace-grid">
+      <aside id="config-rail" class="pane pane-config" aria-label="目录与模板配置"></aside>
+      <section id="queue-workspace" class="pane pane-queue" aria-label="任务队列与状态"></section>
+      <section id="inspector-pane" class="pane pane-inspector" aria-label="抠图复核与溯源详情"></section>
+    </main>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
